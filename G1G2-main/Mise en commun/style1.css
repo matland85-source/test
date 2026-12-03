@@ -1,0 +1,468 @@
+/* --- Styles globaux --- */
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Police moderne */
+    background-color: #f4f4f9; /* Fond très légèrement gris */
+    color: #333; /* Couleur de texte plus douce que le noir pur */
+}
+
+main {
+    margin: 0 auto; /* Centre le contenu principal */
+    padding: 2.5em 1.25em;
+}
+
+main p {
+    font-size: 1.2em;
+    line-height: 1.6; /* Aère le texte pour une meilleure lecture */
+    text-align: justify;
+}
+
+h1.inv {
+    display: block;             /* On le remet en bloc pour qu'il occupe la ligne */
+    width: fit-content;         /* Il prend la largeur du texte + ligne, pas 100% */
+    margin: 0 auto 2.5em auto;   /* Le "auto" à gauche et à droite le centre */
+    color: #2c3e50;
+    text-decoration: none;
+    border-bottom: 0.1875em solid #f39c12;
+}
+
+/* --- Barre de navigation --- */
+
+nav {
+    background-color: #2c3e50; /* Un bleu-gris foncé au lieu du noir pur */
+    display: flex;
+    align-items: center;
+    padding: 0.625em 2.5em;
+    box-shadow: 0 0.25em 0.375em rgba(0,0,0,0.1); /* Petite ombre sous le menu */
+    position: sticky; /* Permet au menu de rester en haut quand on descend */
+    top: 0;
+    z-index: 100;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    font-size: 1.2em; /* Taille un peu réduite pour faire plus professionnel */
+    margin-left: 1.875em;
+    font-weight: bold;
+    transition: color 0.3s ease; /* Animation fluide au survol */
+}
+
+nav a:hover {
+    color: #f39c12; /* Couleur orange (rappel du logo de l'école) au survol */
+    text-decoration: none; /* On enlève le soulignement, la couleur suffit */
+}
+
+.logo {
+    width: 5em; 
+    height: auto;
+    vertical-align: middle;
+    border-radius: 50%; /* Arrondi parfait */
+    background-color: white; /* Fond blanc au cas où le logo est transparent */
+    padding: 0.3125em;
+    transition: transform 0.3s ease;
+}
+
+.logo:hover {
+    opacity: 1;
+    transform: scale(1.05); /* Petit effet de zoom au survol */
+}
+
+
+/* --- Section Machines (Cartes) --- */
+
+.carre-contenu {
+    background-color: white;
+    margin-bottom: 2.5em;
+    padding: 2.5em;
+    border-radius: 1.25em;
+    box-shadow: 0 0.625em 1.25em rgba(0,0,0,0.05); /* Remplace les bordures par une ombre douce */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.carre-contenu:hover {
+    transform: translateY(-0.3125em); /* La carte se soulève légèrement au survol */
+    box-shadow: 0 0.9375em 1.875em rgba(0,0,0,0.1);
+}
+
+.carre-contenu h2 {
+    color: #2c3e50;
+    margin-top: 0;
+    border-bottom: 0.1875em solid #f39c12; /* Petite ligne orange sous le titre */
+    padding-bottom: 0.625em;
+    display: inline-block; /* Permet de ne garder la ligne orange que sous le titre */
+}
+
+.contenu-machine {
+    display: flex;
+    align-items: center;
+    gap: 2.5em;
+    margin-top: 1.25em;
+}
+
+.img-machine {
+    width: 21.875em;
+    height: 21.875em;
+    object-fit: cover; /* Permet aux images d'avoir la même taille sans être déformées */
+    border-radius: 0.9375em;
+    box-shadow: 0 0.3125em 0.9375em rgba(0,0,0,0.1);
+}
+
+/* Style du formulaire */
+
+.formulaire-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9375em;
+    width: 100%;
+}
+
+.formulaire-contact label {
+    font-size: 1.1em;
+    font-weight: bold;
+}
+
+.formulaire-contact input, 
+.formulaire-contact textarea {
+    padding: 0.75em;
+    font-size: 1em;
+    border-radius: 0.5em;
+    border: none;
+    font-family: inherit;
+}
+
+.formulaire-contact button {
+    background-color: #f39c12; /* Bouton orange (rappel du logo) */
+    color: white;
+    font-size: 1.2em;
+    font-weight: bold;
+    padding: 0.75em;
+    border: none;
+    border-radius: 1.5625em;
+    cursor: pointer;
+    margin-top: 0.625em;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.formulaire-contact button:hover {
+    background-color: #d68910; /* Orange un peu plus foncé au survol */
+    transform: translateY(-0.125em);
+}
+
+.succes {
+    color: #2ecc71; /* Vert pour le succès */
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.1em;
+    margin-bottom: 1.25em;
+}
+
+
+/* --- Grille des machines (Page fonctionnement) --- */
+
+.grille-machines {
+    display: flex;
+    flex-wrap: wrap; /* Permet de passer à la ligne si l'écran est trop petit */
+    gap: 2.5em;
+    justify-content: center; /* Centre les carrés */
+    margin-top: 2.5em;
+}
+
+.machine-card {
+    background-color: white;
+    border-radius: 1.25em;
+    box-shadow: 0 0.625em 1.25em rgba(0,0,0,0.05); /* Même ombre que la page d'accueil */
+    padding: 1.25em;
+    text-align: center;
+    text-decoration: none; /* Enlève le soulignement du lien */
+    color: #2c3e50;
+    width: 16.25em; /* Largeur fixe pour faire un beau carré */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.machine-card:hover {
+    transform: translateY(-0.3125em); /* Se soulève au survol */
+    box-shadow: 0 0.9375em 1.875em rgba(0,0,0,0.1);
+}
+
+.machine-card img {
+    width: 13.75em;
+    height: 13.75em;
+    object-fit: cover; /* Garde les proportions de l'image pour qu'elle soit carrée */
+    border-radius: 0.9375em;
+    margin-bottom: 1.25em;
+    box-shadow: 0 0.3125em 0.9375em rgba(0,0,0,0.1);
+}
+
+.machine-card h2 {
+    font-size: 1.2em;
+    margin: 0;
+    border-bottom: 0.1875em solid #f39c12; /* Petite ligne orange pour le rappel visuel */
+    padding-bottom: 0.3125em;
+    display: inline-block;
+}
+
+
+/* --- Style complet du Footer --- */
+
+footer {
+    background-color: #2c3e50; /* Fond bleu-gris foncé sur toute la largeur */
+    color: white; /* Texte en blanc */
+    padding: 2.5em 1.25em;
+    display: flex;
+    justify-content: center; /* Centre le conteneur principal */
+    margin-top: 3.125em; /* Ajoute un peu d'espace avec le contenu au-dessus */
+}
+
+.footer-content {
+    display: flex;
+    flex-wrap: wrap; /* Permet de passer à la ligne sur mobile */
+    justify-content: space-between;
+    width: 100%;
+    gap: 3.75em;
+}
+
+/* --- Formulaire de contact (à gauche) --- */
+
+.contact-container {
+    flex: 1;
+    min-width: 18.75em;
+    order: 1; /* Force la position à gauche */
+}
+
+.contact-container h2 {
+    color: white;
+    border-bottom: 0.1875em solid #f39c12;
+    padding-bottom: 0.625em;
+    display: inline-block;
+    margin-top: 0;
+    margin-bottom: 1.25em;
+}
+
+.formulaire-contact label {
+    color: white; /* S'assure que les labels sont lisibles sur le fond foncé */
+}
+
+/* --- Informations pratiques (à droite) --- */
+
+.coordonnees-container {
+    flex: 1;
+    min-width: 18.75em;
+    display: flex;
+    flex-direction: column;
+    order: 2; /* Force la position à droite */
+}
+
+.coordonnees-container h2 {
+    color: white; 
+    border-bottom: 0.1875em solid #f39c12;
+    padding-bottom: 0.625em;
+    display: inline-block;
+    margin-top: 0;
+    margin-bottom: 1.25em;
+}
+
+.coordonnees-container p {
+    font-size: 1.1em;
+    line-height: 1.6;
+    margin: 0.5em 0;
+}
+
+
+/* --- Bouton de la page d'accueil --- */
+
+.bouton {
+    display: block; /* Permet d'appliquer les marges et de le centrer */
+    width: fit-content; /* Le bouton s'adapte à la taille du texte */
+    margin: 1.875em auto 3.125em auto; /* Centre le bouton horizontalement */
+    text-decoration: none;
+    color: white;
+    background-color: #f39c12; 
+    padding: 0.9375em 2.1875em; /* Plus d'espace à l'intérieur pour un effet "bouton d'action" */
+    font-size: 1.2em;
+    font-weight: bold;
+    border-radius: 1.875em; /* Bords bien arrondis */
+    box-shadow: 0 0.3125em 0.9375em black; 
+    transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bouton:hover {
+    background-color: #d68910; /* Orange un peu plus foncé au survol */
+    transform: translateY(-0.1875em); /* Soulèvement du bouton */
+    box-shadow: 0 0.5em 1.25em black;
+}
+
+/* Accueil du site (photo de l'atelier)*/
+
+.top {
+    position: relative; /* sert de repère pour placer le bouton en bas à droite */
+    
+    /* Le linear-gradient crée un filtre noir transparent par-dessus la photo */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('images/img_atelier.jpg');
+    background-size: cover;      
+    background-position: center; /* Centre l'image */
+    background-repeat: no-repeat;
+    
+    min-height: 28.125em; /* Donne une hauteur fixe*/
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centre le texte verticalement */
+    align-items: center; /* Centre le texte horizontalement */
+    
+    border-radius: 1.25em; /* Bords arrondis pour correspondre aux autres cartes */
+    padding: 1.25em;
+    margin-bottom: 3.125em;
+    box-shadow: 0 0.625em 1.25em rgba(0,0,0,0.1);
+}
+
+.top h1 {
+    color: white;
+    text-align: center;
+    font-size: 2.8em;
+    margin: 0 0 0.9375em 0;
+    text-shadow: 0.125em 0.125em 0.3125em rgba(0,0,0,0.5); /* Ombre pour faire ressortir le texte */
+}
+
+.top h2 {
+    color: #f39c12; 
+    text-align: center;
+    font-size: 1.5em;
+    font-weight: normal;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* Placement spécifique du bouton DANS la bannière */
+.top .bouton {
+    position: absolute; /* Sort le bouton du flux normal pour le fixer */
+    bottom: 1.875em;       /* À 30 pixels du bas de l'image */
+    right: 2.5em;        /* À 40 pixels de la droite de l'image */
+    margin: 0;          /* On annule le centrage du bouton par défaut */
+}
+
+/* Taille du plan de l'accueil */
+.plan {
+    display: block;
+    width: 80%;
+    max-width: 50em; 
+    height: auto;
+    margin: 2.5em auto; 
+    border-radius: 1.25em; 
+    box-shadow: 0 0.625em 1.25em rgba(0,0,0,0.1);
+}
+
+/* Taille des pictogrammes */
+.picto {
+    width: 9.375em; 
+    height: 9.375em;
+    object-fit: contain; /* Évite que l'image ne soit étirée ou déformée */
+    margin: 0.625em;
+}
+
+/* Style de l'historique de l'atelier */
+
+.histoire {
+    margin-top: 6.25em;
+    padding: 1.25em;
+    border-radius: 1.25em;
+    border: 0.1875em solid;
+}
+
+.histoire-contenu {
+    display: flex;
+    gap : 1.875em;
+    align-items: center;
+}
+
+.histoire img {
+    width: 31.25em;
+}
+
+.histoire h2 {
+    color: #2c3e50;
+    margin-top: 0;
+    border-bottom: 0.1875em solid #f39c12; /* Petite ligne orange sous le titre */
+    padding-bottom: 0.625em;
+    display: inline-block; /* Permet de ne garder la ligne orange que sous le titre */
+}
+
+/* Mettre les fiches de sécurités côte à côte */
+.securite {
+    display: flex;
+}
+
+.securite img {
+    width: 50%;
+    height: auto;
+}
+
+/* Gestion des connections */
+
+.connection {
+    border: 0.125em solid black;
+}
+
+/* --- Page de connexion & Inscription --- */
+
+.carre-login {
+    background-color: white;
+    /* margin: haut droite bas gauche */
+    margin: 0 auto 2.5em auto; /* Centre horizontalement et garde l'espace en bas */
+    padding: 2.5em;
+    border-radius: 1.25em;
+    box-shadow: 0 0.625em 1.25em rgba(0,0,0,0.05);
+    max-width: 35em;
+}
+
+.carre-login h2 {
+    color: #2c3e50;
+    margin-top: 0;
+    border-bottom: 0.1875em solid #f39c12;
+    padding-bottom: 0.625em;
+    display: inline-block;
+}
+
+/* Style pour le texte et le lien sous le formulaire */
+.liens-annexes {
+    text-align: center;
+    margin-top: 1.5em;
+    font-size: 1.1em;
+}
+
+.liens-annexes a {
+    color: #f39c12;
+    font-weight: bold;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.liens-annexes a:hover {
+    color: #d68910;
+    text-decoration: underline;
+}
+
+/* --- Règles de sécurité --- */
+.liste-securite {
+    font-size: 1.1em;
+    line-height: 1.6;
+    margin-bottom: 2em;
+    color: #2c3e50;
+}
+
+.conteneur-pictos {
+    display: flex;
+    justify-content: center;
+    gap: 2em;
+    margin-top: 1em;
+}
+
+/* Enlève l'effet de survol */
+.carre-contenu.sans-survol:hover {
+    transform: none;
+    box-shadow: 0 0.625em 1.25em rgba(0,0,0,0.05); 
+}
